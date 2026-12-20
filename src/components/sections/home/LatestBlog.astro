@@ -1,0 +1,37 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Dropdown from "../../elements/Dropdown.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+
+// placeholder posts — we'll wire this to a Markdown blog collection next
+const posts = [
+    {
+        title: "Building Physical AI Systems: Sim-to-Real Lessons",
+        text: "Notes on bridging simulation and real-world robotics deployment, latency budgets, and sensor calibration. (Placeholder — full blog page coming next.)"
+    },
+    {
+        title: "Designing Reliable Data Pipelines for ML Training",
+        text: "Patterns for reproducible dataset versioning, feature validation, and scaling preprocessing without bottlenecks. (Placeholder — full blog page coming next.)"
+    },
+    {
+        title: "Running Edge Inference on Resource-Constrained Hardware",
+        text: "Quantization, TensorRT/ONNX tradeoffs, and profiling tips for keeping real-time control loops fast. (Placeholder — full blog page coming next.)"
+    },
+];
+---
+
+<Container variant={'md'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">Blog</Heading>
+    <div class="flex flex-col gap-4">
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+            {
+                posts.map((post, index) => (
+                    <Dropdown title={`${index + 1}. ${post.title}`} text={post.text} />
+                ))
+            }
+        </Container>
+        <ContainerBottom />
+    </div>
+</Container>
